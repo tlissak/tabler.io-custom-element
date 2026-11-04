@@ -1292,6 +1292,16 @@
           "description": "Tabler Input custom element",
           "attributes": [
             {
+              "name": "mapping",
+              "description": "JSON object mapping Google Maps address fields (street, zipcode, city, etc.) to CSS selectors of inputs to fill on selection.",
+              "value": { "type": "string" }
+            },
+            {
+              "name": "google-maps-api-key",
+              "description": "Google Maps browser API key. A nonempty key enables Places autocomplete for text/search inputs.",
+              "value": { "type": "string" }
+            },
+            {
               "name": "action"
             },
             {

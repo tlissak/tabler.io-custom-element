@@ -1,5 +1,6 @@
 import { Component } from '../../core/component.js';
 import { attachInternals, setFormValue, syncValidity } from '../../core/form-associated.js';
+import { attachGoogleMapsAutocomplete } from './google-maps-autocomplete.js';
 
 const stylesheetUrl = new URL('./tblr-input.css', import.meta.url);
 const textLikeTypes = new Set([
@@ -104,6 +105,7 @@ class TblrInput extends HTMLElement {
     'label',
     'help',
     'autocomplete',
+    'google-maps-api-key',
     'lang',
     'min',
     'max',
@@ -151,6 +153,10 @@ class TblrInput extends HTMLElement {
     this.value = this.defaultFormValue ?? '';
   }
 
+  disconnectedCallback() {
+    this.disposeGoogleMaps?.();
+  }
+
   formDisabledCallback(disabled) {
     this.toggleAttribute('disabled', disabled);
   }
@@ -184,6 +190,7 @@ class TblrInput extends HTMLElement {
   }
 
   render() {
+    this.disposeGoogleMaps?.();
     const label = this.getAttribute('label');
     const help = this.getAttribute('help');
     const type = this.getAttribute('type') ?? 'text';
@@ -257,6 +264,7 @@ class TblrInput extends HTMLElement {
 
     this.updateCounter();
     this.updateFormState();
+    this.disposeGoogleMaps = attachGoogleMapsAutocomplete(this);
   }
 
   renderInput(type) {

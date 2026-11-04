@@ -376,6 +376,7 @@
                 <tblr-nav-item label="Spinners" href="#spinners"></tblr-nav-item>
                 <tblr-nav-item label="Progress" href="#progress"></tblr-nav-item>
                 <tblr-nav-item label="Form Controls" href="#form-controls"></tblr-nav-item>
+                <tblr-nav-item label="Google Maps Autocomplete" href="#google-maps-autocomplete"></tblr-nav-item>
                 <tblr-nav-item label="Choice Controls" href="#choice-controls"></tblr-nav-item>
                 <tblr-nav-item label="File Preview" href="#file-preview"></tblr-nav-item>
                 <tblr-nav-item label="Rich Editor" href="#rich-editor"></tblr-nav-item>
@@ -1429,6 +1430,47 @@
             </section>
         </section>
 
+        <section id="google-maps-autocomplete">
+            <h2 class="section-title">Google Maps address autocomplete</h2>
+            <p>Enter a browser API key with Maps JavaScript API and Places API (New) enabled, then search for an address. Selecting a suggestion fills the mapped fields below.</p>
+            <section class="flex" aria-label="Google Maps autocomplete example">
+                <div class="panel panel-main">
+                    <div class="form-grid">
+                        <tblr-input id="maps-demo-key" class="form-wide" label="Google Maps API key" type="password" toggle-password autocomplete="off" placeholder="Paste your browser API key"></tblr-input>
+                        <tblr-button id="maps-demo-enable">Use API key</tblr-button>
+                        <tblr-input
+                            id="maps-demo-address"
+                            class="form-wide"
+                            label="Find address"
+                            placeholder="Start typing an address..."
+                            google-maps-api-key=""
+                            mapping='{"street":"#maps-demo-street","zipcode":"#maps-demo-zipcode","city":"#maps-demo-city","country":"#maps-demo-country"}'
+                            clearable
+                        ></tblr-input>
+                        <tblr-input id="maps-demo-street" name="street" label="Street"></tblr-input>
+                        <tblr-input id="maps-demo-zipcode" name="zipcode" label="ZIP code"></tblr-input>
+                        <tblr-input id="maps-demo-city" name="city" label="City"></tblr-input>
+                        <tblr-input id="maps-demo-country" name="country" label="Country"></tblr-input>
+                        <output id="maps-demo-result" class="form-wide" aria-live="polite">Add your API key to enable suggestions.</output>
+                    </div>
+                </div>
+                <div class="panel-sidebar">
+                    <p class="label">Sample Code</p>
+                    <tblr-code-preview language="html" copy>
+&lt;tblr-input
+  label="Find address"
+  google-maps-api-key="YOUR_API_KEY"
+  mapping='{"street":"#street","zipcode":"#zipcode","city":"#city","country":"#country"}'
+&gt;&lt;/tblr-input&gt;
+&lt;tblr-input id="street" name="street" label="Street"&gt;&lt;/tblr-input&gt;
+&lt;tblr-input id="zipcode" name="zipcode" label="ZIP code"&gt;&lt;/tblr-input&gt;
+&lt;tblr-input id="city" name="city" label="City"&gt;&lt;/tblr-input&gt;
+&lt;tblr-input id="country" name="country" label="Country"&gt;&lt;/tblr-input&gt;
+                    </tblr-code-preview>
+                </div>
+            </section>
+        </section>
+
         <section id="choice-controls">
             <h1 class="section-title">TBLR Choice Controls</h1>
             <p>Radio buttons, checkboxes, switches, file inputs, and masked-looking fields.</p>
@@ -2103,6 +2145,21 @@
     });
 
     await defineTblr();
+
+    const mapsDemoAddress = document.getElementById('maps-demo-address');
+    const mapsDemoResult = document.getElementById('maps-demo-result');
+    document.getElementById('maps-demo-enable').addEventListener('click', () => {
+        const key = document.getElementById('maps-demo-key').value.trim();
+        mapsDemoAddress.setAttribute('google-maps-api-key', key);
+        mapsDemoResult.textContent = key ? 'Search for an address and select a suggestion.' : 'Add your API key to enable suggestions.';
+        if (key) mapsDemoAddress.focus();
+    });
+    mapsDemoAddress.addEventListener('place-select', event => {
+        mapsDemoResult.textContent = `Mapped address: ${event.detail.value}`;
+    });
+    mapsDemoAddress.addEventListener('google-maps-error', event => {
+        mapsDemoResult.textContent = event.detail.error.message;
+    });
 
     const syncedRelativeTime = document.getElementById('relative-time-sync');
     if (syncedRelativeTime) {

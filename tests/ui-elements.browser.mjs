@@ -3,6 +3,7 @@ import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { testAdminReference } from './admin-reference.browser.mjs';
+import { testGoogleMaps } from './google-maps.browser.mjs';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.TBLR_PLAYWRIGHT_PATH || 'playwright');
@@ -29,6 +30,7 @@ try {
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(`${origin}/tests/ui-elements.fixture.html`);
   await page.waitForFunction(() => window.fixtureReady && !document.querySelector('[data-tblr-loading]'));
+  await testGoogleMaps(page);
   assert.equal(await page.locator('#composer textarea').inputValue(), 'Before upgrade');
   assert.equal(await page.locator('#command input').inputValue(), 'Pre-upgrade command');
   assert.equal(await page.locator('#stat').evaluate(element => element.shadowRoot.querySelector('.value').textContent), '3');

@@ -191,3 +191,39 @@ textarea.control {
   color: var(--tblr-input-help-color, var(--tblr-muted-color, #667382));
   font-size: var(--tblr-input-help-font-size, var(--tblr-font-size-sm, 0.8125rem));
 }
+
+.google-maps-menu {
+  position: absolute;
+  z-index: 1000;
+  inset-inline: 0;
+  top: calc(100% + 4px);
+  max-height: 18rem;
+  overflow-y: auto;
+  border: 1px solid var(--tblr-border-color, #dce1e7);
+  border-radius: var(--tblr-radius-lg, 7px);
+  background: var(--tblr-input-bg, #fff);
+  box-shadow: 0 4px 12px rgb(24 36 51 / 15%);
+}
+
+.google-maps-menu[hidden] { display: none; }
+
+.google-maps-option {
+  display: block;
+  padding: 0.625rem 0.875rem;
+  cursor: pointer;
+}
+
+.google-maps-option:hover,
+.google-maps-option[aria-selected="true"] {
+  background: var(--tblr-secondary, #f6f8fb);
+}
+
+.google-maps-attribution {
+  display: block;
+  padding: 0.5rem 0.875rem;
+  text-align: end;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  color: #5e5e5e;
+  background: #fff;
+}

@@ -730,6 +730,56 @@ form.addEventListener('tblr-complete', event => {
 });
 ```
 
+To enable Google Maps place autocomplete on a text or search input:
+
+```html
+<tblr-input name="address" label="Address" google-maps-api-key="YOUR_API_KEY" clearable></tblr-input>
+```
+
+The script loads automatically on the first search and is shared across inputs
+on the page (use the same key for all inputs). Enable Maps JavaScript API and
+Places API (New), with billing, in the key's Google Cloud project. Restrict this
+browser key to your website's referrers. An empty or missing key leaves a normal
+input. Textareas, masked, disabled and readonly inputs do not search. `lang`
+optionally sets the suggestions' language.
+
+Suggestions appear after a 250 ms typing delay. Use arrows and Enter to select,
+or Escape to dismiss. Selection sets the input/form value to the formatted
+address and emits `input`, `change`, and `place-select`:
+
+```js
+document.querySelector('tblr-input[name="address"]').addEventListener('place-select', event => {
+  const { place, value } = event.detail;
+  console.log(value, place.id, place.addressComponents, place.location?.toJSON());
+});
+```
+
+Loading/search/details errors emit `google-maps-error` with `event.detail.error`;
+the input remains editable. See the
+[Google Place Autocomplete Data API documentation](https://developers.google.com/maps/documentation/javascript/place-autocomplete-data)
+for API setup and usage.
+
+Use `mapping` to fill other inputs when a place is selected (by click or keyboard):
+
+```html
+<tblr-input
+  label="Find address"
+  google-maps-api-key="YOUR_API_KEY"
+  mapping='{"street":"#street","zipcode":"#zipcode","city":"#city"}'
+></tblr-input>
+<tblr-input id="street" name="street" label="Street"></tblr-input>
+<input id="zipcode" name="zipcode" placeholder="ZIP code">
+<input id="city" name="city" placeholder="City">
+```
+
+Mapping keys are `street` (number + route), `street_number`, `route`, `zipcode`,
+`city`, `state`, `country`, `country_code`, `address`, `place_id`, `latitude`, and
+`longitude`. Values are CSS selectors; the first matching native or custom input
+receives `.value` and emits `input` and `change`. Selectors resolve in the element's
+root, then the document. Missing fields or targets are skipped. Invalid JSON or
+selectors emit `google-maps-error`. The normalized fields are also available as
+`event.detail.result` on `place-select`.
+
 ```html
 <tblr-input label="Text" placeholder="Input placeholder"></tblr-input>
 <tblr-input label="Required" placeholder="Required..." required></tblr-input>
